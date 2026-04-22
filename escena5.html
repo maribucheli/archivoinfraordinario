@@ -8,73 +8,94 @@
     <script src="script.js" defer></script>
 </head> 
 <body id="escena5"> 
-     <div class="container">
+    <div class="container">
         <h1>SALA 5: Mapa de asociaciones</h1>
         <p class="intro">
-            Este mapa no organiza por orden, sino por vínculos.
+            Este mapa no organiza por orden, sino por vínculos.<br>
             Cada separador aparece aquí como un nodo de relaciones posibles.
+            <strong style="opacity:0.6; font-size:13px;"> — haz clic en cualquier elemento — </strong>
         </p>
 
-        <div class="grid">
-
-            <!-- ESPACIALES -->
-            <div class="card">
-                <h2>Espaciales</h2>
-                <p>
-                    <br><br>
-                    - Librerías: Woolf, Teatral, Libertienda<br>
-                    - Ciudades: Cali, Bogotá, Buenos Aires, Estambul<br>
-                    - Espacios de lectura: cuarto, colegio, universidad, cafes, librerías, bibliotecas, aviones<br><br>
-
-                    <!-- TU TEXTO -->
-                </p>
+        <!-- MAPA VISUAL INTERACTIVO -->
+        <div class="mapa-visual">
+            <div class="nodo nodo-central" onclick="mostrarTodosLosObjetos()">
+                <span>📚 26 objetos</span>
+                <span class="nodo-numero">todos los separadores</span>
+            </div>
+            
+            <div class="nodo nodo-espacial" onclick="mostrarCategoria('Espaciales')">
+                <span>🌍 Espaciales</span>
+                <div class="nodo-detalle">Cali · Bogotá · Madrid · Estambul · NY · Ushuaia</div>
+            </div>
+            
+            <div class="nodo nodo-emocional" onclick="mostrarCategoria('Emotivas')">
+                <span>❤️ Emotivas</span>
+                <div class="nodo-detalle">Nostalgia · Cariño · Amistad · Apego · Olvido</div>
+            </div>
+            
+            <div class="nodo nodo-temporal" onclick="mostrarCategoria('Temporales')">
+                <span>⏰ Temporales</span>
+                <div class="nodo-detalle">2019 → 2025 · Viajes · Mudanzas · Universidad</div>
+            </div>
+            
+            <div class="nodo nodo-funcional" onclick="mostrarCategoria('Funcionales')">
+                <span>📖 Funcionales</span>
+                <div class="nodo-detalle">Publicidad · Recuerdo · Compra · Souvenir</div>
             </div>
 
-            <!-- EMOTIVAS -->
-            <div class="card">
-                <h2>Emotivas</h2>
-                <p>
-                    <br><br>
-                    - Nostalgia<br>
-                    - Cariño<br>
-                    - Olvido<br>
-                    - Indiferencia<br>
-                    - Apego<br><br>
-
-                    <!-- TU TEXTO -->
-                </p>
+            <!-- OBJETOS ESPECÍFICOS (los más representativos) -->
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Libertienda')">
+                <span>Libertienda</span>
+                <div class="nodo-tags">intervenido · colectivo · Cali · 2023</div>
+            </div>
+            
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Luke')">
+                <span>Luke</span>
+                <div class="nodo-tags">mudo · promesa · Star Wars · colegio</div>
             </div>
 
-            <!-- TEMPORALES -->
-            <div class="card">
-                <h2>Temporales</h2>
-                <p>
-                    <br><br>
-                    - Fechas: entre 2021 a 2025<br>
-                    - Momentos de vida: colegio, viajes, universidad<br>
-                    - Interrupciones: mudanza, reorganizaci{on de biblioteca<br>
-                    - Lecturas abandonadas: el desgaste de cada separador, la decisión de retirarlo del libro<br><br>
-
-                    <!-- TU TEXTO -->
-                </p>
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Poesía')">
+                <span>Poesía</span>
+                <div class="nodo-tags">diseño propio · cadáver exquisito · 2025</div>
             </div>
 
-            <!-- OTRAS -->
-            <div class="card">
-                <h2>Otras</h2>
-                <p>
-                    Asociaciones específicas:<br><br>
-                    - ¿Está relacionado con lectura o no?<br>
-                    - ¿Es un objeto gratuito o comprado?<br>
-                    - ¿Publicidad o recuerdo?<br>
-                    - ¿Funcional o afectivo?<br><br>
-
-                    <!-- TU TEXTO -->
-                </p>
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Anto')">
+                <span>Anto</span>
+                <div class="nodo-tags">Liquid Paper · amistad · artesanal</div>
             </div>
 
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Estambul')">
+                <span>Estambul</span>
+                <div class="nodo-tags">Turquía · noche estrellada · 2021</div>
+            </div>
+
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Moma')">
+                <span>Moma</span>
+                <div class="nodo-tags">NY · museo · souvenir · 2023</div>
+            </div>
+
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Woolf')">
+                <span>Woolf</span>
+                <div class="nodo-tags">Bogotá · librería · Virginia Woolf</div>
+            </div>
+
+            <div class="nodo nodo-objeto" onclick="mostrarFicha('Ushuaia')">
+                <span>Ushuaia</span>
+                <div class="nodo-tags">Patagonia · 2019 · turístico</div>
+            </div>
+        </div>
+
+      
+
+    <!-- MODAL PARA FICHAS (no tocar) -->
+    <div id="modal-ficha" class="modal" onclick="cerrarModal()">
+        <div class="modal-contenido" onclick="event.stopPropagation()">
+            <div id="modal-contenido-ficha">
+                <!-- el contenido se genera con JavaScript -->
+            </div>
         </div>
     </div>
+
     <a href="index.html" class="boton">Volver a inicio</a>
     <a href="cierre.html" class="boton">Continuar el recorrido</a>
 </body>
